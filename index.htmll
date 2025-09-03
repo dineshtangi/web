@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magical Personal Details Calculator ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --text-color: #333;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: twinkle 2s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .container:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.3);
+        }
+
+        .magic-wand {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .magic-wand:hover {
+            transform: rotate(45deg) scale(1.2);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(10deg); }
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--text-color);
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .theme-selector {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .theme-selector h3 {
+            color: var(--text-color);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .color-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .color-option::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .color-option:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .color-option.active {
+            border-color: white;
+            transform: scale(1.2);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .purple { background: linear-gradient(45deg, #667eea, #764ba2); }
+        .ocean { background: linear-gradient(45deg, #2196F3, #21CBF3); }
+        .sunset { background: linear-gradient(45deg, #ff6b6b, #feca57); }
+        .forest { background: linear-gradient(45deg, #11998e, #38ef7d); }
+        .galaxy { background: linear-gradient(45deg, #2c1810, #8360c3); }
+        .fire { background: linear-gradient(45deg, #fc4a1a, #f7b733); }
+        .ice { background: linear-gradient(45deg, #a8edea, #fed6e3); }
+        .royal { background: linear-gradient(45deg, #6a11cb, #2575fc); }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        input[type="text"], input[type="date"] {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: var(--text-color);
+        }
+
+        input[type="text"]:focus, input[type="date"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 25px rgba(102, 126, 234, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculate-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .calculate-btn:hover::before {
+            animation: shine 0.6s ease-in-out;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 20px;
+            color: white;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result-container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .result-container h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .age-highlight {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .magic-features {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .magic-btn {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .magic-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: particle-float 3s ease-out forwards;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-200px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f39c12;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .fortune {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .color-options {
+                gap: 10px;
+            }
+            
+            .color-option {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="magic-wand" onclick="castMagicSpell()">🪄</div>
+        
+        <h1>✨ Magical Personal Calculator ✨</h1>
+        
+        <div class="theme-selector">
+            <h3>🎨 Choose Your Magic Theme</h3>
+            <div class="color-options">
+                <div class="color-option purple active" onclick="changeTheme('purple')" title="Mystic Purple"></div>
+                <div class="color-option ocean" onclick="changeTheme('ocean')" title="Ocean Dreams"></div>
+                <div class="color-option sunset" onclick="changeTheme('sunset')" title="Sunset Glow"></div>
+                <div class="color-option forest" onclick="changeTheme('forest')" title="Forest Magic"></div>
+                <div class="color-option galaxy" onclick="changeTheme('galaxy')" title="Galaxy Storm"></div>
+                <div class="color-option fire" onclick="changeTheme('fire')" title="Dragon Fire"></div>
+                <div class="color-option ice" onclick="changeTheme('ice')" title="Ice Crystal"></div>
+                <div class="color-option royal" onclick="changeTheme('royal')" title="Royal Blue"></div>
+            </div>
+        </div>
+
+        <form id="personalForm">
+            <div class="form-group">
+                <label for="fullName">🧙‍♂️ Your Magical Name:</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Enter your enchanted name..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="dateOfBirth">🎂 Your Birth Constellation Date:</label>
+                <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+            </div>
+
+            <button type="button" class="calculate-btn" onclick="calculateMagicalAge()">
+                🔮 Cast Age Calculation Spell
+            </button>
+        </form>
+
+        <div class="result-container" id="resultContainer">
+            <h2>✨ Your Magical Profile ✨</h2>
+            <div class="detail-row">
+                <span class="detail-label">🧙‍♂️ Magical Name:</span>
+                <span class="detail-value" id="displayName"></span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">🌟 Birth Date:</span>
+                <span class="detail-value" id="displayDOB"></span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">🗓️ Day of Power:</span>
+                <span class="detail-value" id="dayOfWeek"></span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">🌙 Zodiac Sign:</span>
+                <span class="detail-value" id="zodiacSign"></span>
+            </div>
+            <div class="age-highlight">
+                <div>🎂 Magical Age: <span id="displayAge"></span></div>
+                <div style="font-size: 1rem; margin-top: 8px;">
+                    ⏰ Days in this realm: <span id="daysLived"></span>
+                </div>
+                <div style="font-size: 1rem; margin-top: 5px;">
+                    💓 Heartbeats: <span id="heartbeats"></span>
+                </div>
+            </div>
+            
+            <div class="fortune" id="fortune"></div>
+            
+            <div class="magic-features">
+                <button class="magic-btn" onclick="generateFortune()">🔮 Fortune</button>
+                <button class="magic-btn" onclick="celebrateAge()">🎉 Celebrate</button>
+                <button class="magic-btn" onclick="rainbowMode()">🌈 Rainbow</button>
+                <button class="magic-btn" onclick="createFireworks()">🎆 Fireworks</button>
+                <button class="magic-btn" onclick="playMagicSound()">🎵 Music</button>
+                <button class="magic-btn" onclick="timeTravel()">⏰ Time Travel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme configurations
+        const themes = {
+            purple: { primary: '#667eea', secondary: '#764ba2', accent: '#f093fb' },
+            ocean: { primary: '#2196F3', secondary: '#21CBF3', accent: '#00bcd4' },
+            sunset: { primary: '#ff6b6b', secondary: '#feca57', accent: '#ff9ff3' },
+            forest: { primary: '#11998e', secondary: '#38ef7d', accent: '#7bed9f' },
+            galaxy: { primary: '#2c1810', secondary: '#8360c3', accent: '#e056fd' },
+            fire: { primary: '#fc4a1a', secondary: '#f7b733', accent: '#ff6348' },
+            ice: { primary: '#a8edea', secondary: '#fed6e3', accent: '#74b9ff' },
+            royal: { primary: '#6a11cb', secondary: '#2575fc', accent: '#a29bfe' }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            document.getElementById('dateOfBirth').max = new Date().toISOString().split('T')[0];
+        });
+
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function changeTheme(themeName) {
+            const theme = themes[themeName];
+            document.documentElement.style.setProperty('--primary-color', theme.primary);
+            document.documentElement.style.setProperty('--secondary-color', theme.secondary);
+            document.documentElement.style.setProperty('--accent-color', theme.accent);
+            
+            // Update active theme
+            document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('active'));
+            document.querySelector(`.color-option.${themeName}`).classList.add('active');
+            
+            createParticles();
+            playMagicSound();
+        }
+
+        function getZodiacSign(date) {
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            const signs = [
+                {sign: "♒ Aquarius", start: [1,20], end: [2,18]},
+                {sign: "♓ Pisces", start: [2,19], end: [3,20]},
+                {sign: "♈ Aries", start: [3,21], end: [4,19]},
+                {sign: "♉ Taurus", start: [4,20], end: [5,20]},
+                {sign: "♊ Gemini", start: [5,21], end: [6,20]},
+                {sign: "♋ Cancer", start: [6,21], end: [7,22]},
+                {sign: "♌ Leo", start: [7,23], end: [8,22]},
+                {sign: "♍ Virgo", start: [8,23], end: [9,22]},
+                {sign: "♎ Libra", start: [9,23], end: [10,22]},
+                {sign: "♏ Scorpio", start: [10,23], end: [11,21]},
+                {sign: "♐ Sagittarius", start: [11,22], end: [12,21]},
+                {sign: "♑ Capricorn", start: [12,22], end: [1,19]}
+            ];
+            
+            for (const s of signs) {
+                if ((month === s.start[0] && day >= s.start[1]) || 
+                    (month === s.end[0] && day <= s.end[1])) {
+                    return s.sign;
+                }
+            }
+            return "♑ Capricorn";
+        }
+
+        function calculateMagicalAge() {
+            const fullName = document.getElementById('fullName').value.trim();
+            const dateOfBirth = document.getElementById('dateOfBirth').value;
+            
+            if (!fullName || !dateOfBirth) {
+                alert('🧙‍♂️ Please fill in all magical fields!');
+                return;
+            }
+            
+            const birthDate = new Date(dateOfBirth);
+            const today = new Date();
+            
+            if (birthDate >= today) {
+                alert('🔮 Time travel is not yet possible! Please enter a past date.');
+                return;
+            }
+            
+            // Calculate age
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            // Calculate exact age
+            let years = age;
+            let months = today.getMonth() - birthDate.getMonth();
+            let days = today.getDate() - birthDate.getDate();
+            
+            if (days < 0) {
+                months--;
+                const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 0);
+                days += lastMonth.getDate();
+            }
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            // Calculate additional magical stats
+            const timeDiff = today.getTime() - birthDate.getTime();
+            const daysLived = Math.floor(timeDiff / (1000 * 3600 * 24));
+            const heartbeats = Math.floor(daysLived * 24 * 60 * 70); // ~70 bpm average
+            
+            const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const dayOfWeek = daysOfWeek[birthDate.getDay()];
+            const zodiacSign = getZodiacSign(birthDate);
+            
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = birthDate.toLocaleDateString('en-US', options);
+            
+            // Display results
+            document.getElementById('displayName').textContent = fullName;
+            document.getElementById('displayDOB').textContent = formattedDate;
+            document.getElementById('dayOfWeek').textContent = dayOfWeek;
+            document.getElementById('zodiacSign').textContent = zodiacSign;
+            document.getElementById('displayAge').textContent = `${years} years, ${months} months, ${days} days`;
+            document.getElementById('daysLived').textContent = daysLived.toLocaleString();
+            document.getElementById('heartbeats').textContent = heartbeats.toLocaleString();
+            
+            // Show result with magic
+            const resultContainer = document.getElementById('resultContainer');
+            resultContainer.classList.add('show');
+            
+            generateFortune();
+            createParticles();
+            playMagicSound();
+        }
+
+        function generateFortune() {
+            const fortunes = [
+                "✨ Your magical aura shines brighter with each passing year!",
+                "🌟 The stars align perfectly for your next adventure!",
+                "🔮 Ancient wisdom flows through your birthday constellation!",
+                "🦋 Your life path is filled with enchanted possibilities!",
+                "🌙 The moon whispers secrets of your bright future!",
+                "⭐ Your age brings you closer to your true magical potential!",
+                "🎭 The universe celebrates your unique journey!",
+                "🌈 Rainbow bridges will lead you to new discoveries!"
+            ];
+            
+            const randomFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+            document.getElementById('fortune').textContent = randomFortune;
+            
+            const fortuneEl = document.getElementById('fortune');
+            fortuneEl.style.animation = 'none';
+            setTimeout(() => {
+                fortuneEl.style.animation = 'pulse 0.5s ease-in-out';
+            }, 10);
+        }
+
+        function celebrateAge() {
+            createConfetti();
+            createParticles();
+            playMagicSound();
+            
+            const container = document.querySelector('.container');
+            container.style.animation = 'none';
+            setTimeout(() => {
+                container.style.animation = 'pulse 0.6s ease-in-out';
+            }, 10);
+        }
+
+        function rainbowMode() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3', '#54a0ff'];
+            let i = 0;
+            
+            const interval = setInterval(() => {
+                document.documentElement.style.setProperty('--primary-color', colors[i % colors.length]);
+                document.documentElement.style.setProperty('--secondary-color', colors[(i + 1) % colors.length]);
+                document.documentElement.style.setProperty('--accent-color', colors[(i + 2) % colors.length]);
+                i++;
+                
+                if (i > 20) {
+                    clearInterval(interval);
+                    // Reset to current theme
+                    const activeTheme = document.querySelector('.color-option.active').classList[1];
+                    changeTheme(activeTheme);
+                }
+            }, 200);
+        }
+
+        function createFireworks() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    createParticles();
+                    playMagicSound();
+                }, i * 200);
+            }
+        }
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = '100%';
+                particle.style.backgroundColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-color');
+                particlesContainer.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 3000);
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#f39c12', '#e74c3c', '#9b59b6', '#3498db', '#2ecc71'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        }
+
+        function castMagicSpell() {
+            const wand = document.querySelector('.magic-wand');
+            wand.style.animation = 'none';
+            setTimeout(() => {
+                wand.style.animation = 'float 3s ease-in-out infinite';
+            }, 10);
+            
+            createParticles();
+            playMagicSound();
+            
+            // Random magical effect
+            const effects = [rainbowMode, createFireworks, celebrateAge];
+            const randomEffect = effects[Math.floor(Math.random() * effects.length)];
+            setTimeout(randomEffect, 500);
+        }
+
+        function timeTravel() {
+            const container = document.querySelector('.container');
+            container.style.transform = 'rotateY(180deg) scale(0.8)';
+            
+            setTimeout(() => {
+                container.style.transform = 'rotateY(0deg) scale(1)';
+                generateFortune();
+                createParticles();
+            }, 800);
+        }
+
+        function playMagicSound() {
+            // Create AudioContext for sound effects
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // Magic chime sound
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(1200, audioContext.currentTime + 0.3);
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.3);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') calculateMagicalAge();
+            if (e.key === ' ') { e.preventDefault(); castMagicSpell(); }
+            if (e.key === 'r') rainbowMode();
+            if (e.key === 'f') createFireworks();
+        });
+
+        // Auto-generate fortune on name input
+        document.getElementById('fullName').addEventListener('input', function() {
+            if (this.value.length > 3) {
+                setTimeout(generateFortune, 500);
+            }
+        });
+
+        // Birthday reminder
+        document.getElementById('dateOfBirth').addEventListener('change', function() {
+            const birthDate = new Date(this.value);
+            const today = new Date();
+            const thisYearBirthday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+            
+            if (thisYearBirthday.toDateString() === today.toDateString()) {
+                setTimeout(() => {
+                    alert('🎉 Happy Birthday! 🎂✨');
+                    celebrateAge();
+                }, 1000);
+            }
+        });
+
+        // Magical hover effects
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', createParticles);
+        });
+
+        // Random magical events
+        setInterval(() => {
+            if (Math.random() < 0.1) { // 10% chance every 5 seconds
+                const stars = document.querySelectorAll('.star');
+                const randomStar = stars[Math.floor(Math.random() * stars.length)];
+                if (randomStar) {
+                    randomStar.style.transform = 'scale(2)';
+                    setTimeout(() => {
+                        randomStar.style.transform = 'scale(1)';
+                    }, 1000);
+                }
+            }
+        }, 5000);
+
+        // Easter egg: Konami code
+        let konamiCode = [];
+        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+        
+        document.addEventListener('keydown', function(e) {
+            konamiCode.push(e.code);
+            if (konamiCode.length > konamiSequence.length) {
+                konamiCode.shift();
+            }
+            
+            if (JSON.stringify(konamiCode) === JSON.stringify(konamiSequence)) {
+                alert('🎮 ULTIMATE MAGIC MODE ACTIVATED! ✨');
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        rainbowMode();
+                        createFireworks();
+                        celebrateAge();
+                    }, i * 1000);
+                }
+                konamiCode = [];
+            }
+        });
+    </script>
+</body>
+</html>
